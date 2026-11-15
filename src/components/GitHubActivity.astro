@@ -76,11 +76,11 @@ const total = data?.total.lastYear ?? 0;
 
 <section id="github-activity" class="scroll-mt-20 px-8">
   <div class="mx-auto max-w-[800px]">
-    <p class="section-label mb-5">GitHub Activity</p>
+    <p class="section-label mb-3">GitHub activity</p>
 
     {
       data ? (
-        <div class="rounded-[14px] border border-border bg-surface p-5 shadow-card sm:p-6">
+        <div class="rounded-2xl border border-border bg-surface p-5 shadow-card">
           <div id="contrib-scroll" class="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <svg
               viewBox={`0 0 ${width} ${height}`}
@@ -88,7 +88,7 @@ const total = data?.total.lastYear ?? 0;
               role="img"
               aria-label={`${total} GitHub contributions in the last year`}
             >
-              <g class="fill-dim text-[10px]">
+              <g class="fill-dim font-mono text-[11px]">
                 {monthLabels.map(({ x, label }) => (
                   <text x={x} y={10}>
                     {label}
@@ -123,10 +123,10 @@ const total = data?.total.lastYear ?? 0;
           </div>
 
           <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-[13px] text-muted">
-            <a href={PROFILE_URL} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-fg">
-              <span class="font-semibold text-fg">{total.toLocaleString("en-US")}</span> contributions in the last year
+            <a href={PROFILE_URL} target="_blank" rel="noopener noreferrer" class="transition-colors duration-150 hover:text-fg">
+              <span class="font-mono font-medium text-fg tabular-nums">{total.toLocaleString("en-US")}</span> contributions in the last year
             </a>
-            <div class="flex items-center gap-1.5 text-dim" aria-hidden="true">
+            <div class="flex items-center gap-1 text-dim" aria-hidden="true">
               Less
               {LEVEL_COLORS.map((color) => (
                 <span class="size-[11px] rounded-[2.5px]" style={`background:${color}`} />
@@ -136,7 +136,7 @@ const total = data?.total.lastYear ?? 0;
           </div>
         </div>
       ) : (
-        <a href={PROFILE_URL} target="_blank" rel="noopener noreferrer" class="card px-7 py-6 text-muted">
+        <a href={PROFILE_URL} target="_blank" rel="noopener noreferrer" class="card p-5 text-muted">
           View my contributions on GitHub
         </a>
       )

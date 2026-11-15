@@ -12,16 +12,14 @@ export const social = [
 export const projects = [
   {
     href: "https://collegestatistics.org",
-    icon: "fa6-solid:chart-bar",
     title: "College Statistics",
-    description: "A data visualization dashboard comparing university statistics over time.",
+    description: "A data visualization dashboard comparing university statistics over time",
   },
   {
     href: "https://dunebroom.com",
-    icon: "fa6-solid:broom",
     title: "DuneBroom",
     description:
-      "An autonomous beach-cleaning robot using edge AI and computer vision to detect litter.",
+      "An autonomous beach-cleaning robot using edge AI and computer vision to detect litter",
   },
 ];
 
