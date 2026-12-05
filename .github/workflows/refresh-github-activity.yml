@@ -1,0 +1,13 @@
+# The contribution chart is fetched at build time, so rebuild daily to keep it current.
+name: Refresh GitHub activity
+
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+jobs:
+  redeploy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS -X POST "${{ secrets.VERCEL_DEPLOY_HOOK_URL }}"
