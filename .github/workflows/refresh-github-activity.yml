@@ -32,7 +32,8 @@ jobs:
         run: |
           mkdir out && mv github-activity.json out/ && cd out
           git init -q -b github-activity
-          git add github-activity.json
+          echo '{ "git": { "deploymentEnabled": false } }' > vercel.json
+          git add github-activity.json vercel.json
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com"             commit -q -m "Update GitHub activity"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" github-activity
 
