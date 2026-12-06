@@ -4,7 +4,8 @@ name: Refresh GitHub activity
 
 on:
   schedule:
-    - cron: "0 8 * * *"
+    # 06:00 UTC = 10 PM Pacific in winter, 11 PM in summer, so each day is nearly complete.
+    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:
