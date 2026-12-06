@@ -1,0 +1,5 @@
+# All crawlers, including AI and search bots, are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://neevgrover.com/sitemap.xml

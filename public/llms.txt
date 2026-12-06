@@ -1,0 +1,19 @@
+# Neev Grover
+
+> Personal website of Neev Grover, a junior at The Harker School who builds projects at the intersection of computer science, chess, and the environment.
+
+## Projects
+
+- [College Statistics](https://collegestatistics.org): Free dashboard comparing admissions, test scores, costs, and financial aid across 100+ US universities, built from official Common Data Set reports.
+- [DuneBroom](https://dunebroom.com): Low-cost AI vision rover that measures shoreline trash density, plus a school outreach program in India.
+
+## Writing
+
+- [Tech Unpacked](https://techunpacked.substack.com): Deep dives on AI, robotics, and software.
+
+## Links
+
+- [GitHub](https://github.com/groverneev)
+- [X (Twitter)](https://x.com/groverneev01)
+- [LinkedIn](https://www.linkedin.com/in/neevgrover/)
+- [Contact](https://neevgrover.com/#contact): Contact form.

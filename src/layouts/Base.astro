@@ -2,6 +2,8 @@
 import Footer from "../components/Footer.astro";
 import Navbar from "../components/Navbar.astro";
 import "../styles/global.css";
+import profile from "../assets/profile.png";
+import { social } from "../data";
 
 interface Props {
   title?: string;
@@ -14,6 +16,19 @@ const {
   description = "Junior at Harker School, building at the intersection of code, chess, and the environment.",
   class: className,
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL(profile.src, Astro.site);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Neev Grover",
+  url: Astro.site?.href,
+  image: image.href,
+  description,
+  affiliation: { "@type": "EducationalOrganization", name: "The Harker School" },
+  sameAs: social.map((link) => link.href),
+};
 ---
 
 <!doctype html>
@@ -23,12 +38,19 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Neev Grover" />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:creator" content="@groverneev01" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />
   </head>
   <body class="min-h-screen">
     <Navbar />
