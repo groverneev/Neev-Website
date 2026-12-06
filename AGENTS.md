@@ -4,7 +4,7 @@ Only put information here that can't be learned by reading the repo.
 
 ## Deploys
 
-Vercel deploys from GitHub. A push to `main` goes straight to production at neevgrover.com, so confirm before pushing.
+Vercel deploys from GitHub. A push to `main` goes straight to production at neevgrover.com.
 
 ## Commits
 
