@@ -1,4 +1,5 @@
-# The contribution chart is fetched at build time, so rebuild daily to keep it current.
+# Saves the GitHub contribution calendar to the github-activity branch, then redeploys
+# so the chart (read at build time) stays current.
 name: Refresh GitHub activity
 
 on:
@@ -6,8 +7,34 @@ on:
     - cron: "0 8 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  redeploy:
+  refresh:
     runs-on: ubuntu-latest
     steps:
-      - run: curl -fsS -X POST "${{ secrets.VERCEL_DEPLOY_HOOK_URL }}"
+      - name: Fetch contribution calendar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -f query='query { user(login: "groverneev") { contributionsCollection { contributionCalendar {
+            totalContributions weeks { contributionDays { date contributionCount contributionLevel } } } } } }' \
+          | jq '.data.user.contributionsCollection.contributionCalendar
+                | { total: { lastYear: .totalContributions },
+                    contributions: [ .weeks[].contributionDays[]
+                      | { date, count: .contributionCount,
+                          level: ({ NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 }[.contributionLevel]) } ] }' \
+          > github-activity.json
+          test "$(jq '.contributions | length' github-activity.json)" -gt 300
+
+      - name: Publish to the github-activity branch
+        run: |
+          mkdir out && mv github-activity.json out/ && cd out
+          git init -q -b github-activity
+          git add github-activity.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com"             commit -q -m "Update GitHub activity"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" github-activity
+
+      - name: Redeploy
+        run: curl -fsS -X POST "${{ secrets.VERCEL_DEPLOY_HOOK_URL }}"

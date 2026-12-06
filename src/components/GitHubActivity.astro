@@ -1,5 +1,6 @@
 ---
-// Contribution data is fetched at build time, so the chart reflects the last deploy.
+// Contribution data is read at build time from the github-activity branch, which a daily
+// workflow refreshes from GitHub's API (.github/workflows/refresh-github-activity.yml).
 const USERNAME = "groverneev";
 const PROFILE_URL = `https://github.com/${USERNAME}`;
 
@@ -16,7 +17,7 @@ interface ContributionsResponse {
 
 let data: ContributionsResponse | null = null;
 try {
-  const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`);
+  const res = await fetch("https://raw.githubusercontent.com/groverneev/Neev-Website/github-activity/github-activity.json");
   if (res.ok) data = await res.json();
 } catch {
   data = null;
