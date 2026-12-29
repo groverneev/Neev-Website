@@ -9,7 +9,7 @@
 
 ## Research
 
-- [Evaluation Awareness Probes](https://openreview.net/forum?id=YOsKI1mVib): A NeurIPS 2026 workshop paper testing whether activation probes detect evaluation awareness or just prompt content. [Code](https://github.com/groverneev/eval-awareness-probes).
+- [Evaluation Awareness Probes](https://openreview.net/forum?id=YOsKI1mVib): A NeurIPS 2026 workshop paper testing whether activation probes detect evaluation awareness or just prompt content. [PDF](https://openreview.net/pdf?id=YOsKI1mVib), [Code](https://github.com/groverneev/eval-awareness-probes).
 - [DuneBroom](https://dunebroom.com): Low-cost AI vision rover that measures shoreline trash density, plus a school outreach program in India.
 
 ## Writing

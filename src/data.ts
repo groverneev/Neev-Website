@@ -25,7 +25,7 @@ export const projects = [
 export interface ResearchItem {
   href: string;
   linkLabel?: string;
-  codeHref?: string;
+  links?: { label: string; href: string }[];
   title: string;
   description: string;
 }
@@ -34,7 +34,10 @@ export const research: ResearchItem[] = [
   {
     href: "https://openreview.net/forum?id=YOsKI1mVib",
     linkLabel: "OpenReview",
-    codeHref: "https://github.com/groverneev/eval-awareness-probes",
+    links: [
+      { label: "PDF", href: "https://openreview.net/pdf?id=YOsKI1mVib" },
+      { label: "Code", href: "https://github.com/groverneev/eval-awareness-probes" },
+    ],
     title: "Evaluation Awareness Probes",
     description:
       "A NeurIPS 2026 workshop paper testing whether activation probes detect evaluation awareness or just prompt content",
