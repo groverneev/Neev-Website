@@ -10,8 +10,7 @@ import { research } from "../data";
       {
         research.map((paper) => (
           <article class="card group relative flex flex-col p-5">
-            <p class="mb-2 font-mono text-xs text-accent">{paper.venue}</p>
-            <h3 class="mb-1.5 text-lg leading-snug font-medium">
+            <h3 class="mb-2 text-lg font-medium">
               <a
                 href={paper.href}
                 target="_blank"
@@ -21,18 +20,6 @@ import { research } from "../data";
                 {paper.title}
               </a>
             </h3>
-            <p class="mb-3 text-sm text-muted">
-              {paper.authors.map((author, i) => (
-                <>
-                  {i > 0 && ", "}
-                  {author === "Neev Grover" ? (
-                    <span class="font-medium text-fg">{author}</span>
-                  ) : (
-                    author
-                  )}
-                </>
-              ))}
-            </p>
             <p class="mb-4 text-[15px] leading-6 text-muted">{paper.description}</p>
             <div class="mt-auto flex flex-wrap items-center gap-4 font-mono text-xs text-dim">
               <span class="inline-flex items-center gap-1 transition-colors duration-150 group-hover:text-fg">

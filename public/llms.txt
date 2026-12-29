@@ -2,14 +2,14 @@
 
 > Personal website of Neev Grover, a junior at The Harker School who builds projects at the intersection of computer science, chess, and the environment.
 
-## Research
-
-- [Can We Trust Evaluation-Awareness Probes? Stress-Testing Activation-Based Diagnostics with Paired Conversations](https://openreview.net/forum?id=YOsKI1mVib): First-author paper accepted at two NeurIPS 2026 workshops (Trustworthy AI for Good and Who Verifies the Agents?). Audits whether activation probes detect true evaluation awareness or prompt content using paired multi-turn conversations, text baselines, and causal steering. [Code](https://github.com/groverneev/eval-awareness-probes).
-
 ## Projects
 
 - [College Statistics](https://collegestatistics.org): Free dashboard comparing admissions, test scores, costs, and financial aid across 100+ US universities, built from official Common Data Set reports.
 - [DuneBroom](https://dunebroom.com): Low-cost AI vision rover that measures shoreline trash density, plus a school outreach program in India.
+
+## Research
+
+- [Evaluation Awareness Probes](https://openreview.net/forum?id=YOsKI1mVib): A NeurIPS 2026 workshop paper testing whether activation probes detect evaluation awareness or just prompt content. [Code](https://github.com/groverneev/eval-awareness-probes).
 
 ## Writing
 
