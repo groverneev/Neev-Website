@@ -5,11 +5,12 @@
 ## Projects
 
 - [College Statistics](https://collegestatistics.org): Free dashboard comparing admissions, test scores, costs, and financial aid across 100+ US universities, built from official Common Data Set reports.
-- [DuneBroom](https://dunebroom.com): Low-cost AI vision rover that measures shoreline trash density, plus a school outreach program in India.
+- [BuddyBridge](https://buddybridge.us): Free service connecting seniors with trusted local teen volunteers for everyday help.
 
 ## Research
 
 - [Evaluation Awareness Probes](https://openreview.net/forum?id=YOsKI1mVib): A NeurIPS 2026 workshop paper testing whether activation probes detect evaluation awareness or just prompt content. [Code](https://github.com/groverneev/eval-awareness-probes).
+- [DuneBroom](https://dunebroom.com): Low-cost AI vision rover that measures shoreline trash density, plus a school outreach program in India.
 
 ## Writing
 

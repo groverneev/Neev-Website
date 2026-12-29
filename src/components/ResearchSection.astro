@@ -6,32 +6,32 @@ import { research } from "../data";
   <div class="mx-auto max-w-[800px]">
     <p class="section-label mb-3">Research</p>
 
-    <div class="flex flex-col gap-4">
+    <div class="grid gap-4 min-[541px]:grid-cols-2">
       {
-        research.map((paper) => (
-          <article class="card group relative flex flex-col p-5">
+        research.map((item) => (
+          <article class="card group relative flex h-full flex-col p-5">
             <h3 class="mb-2 text-lg font-medium">
               <a
-                href={paper.href}
+                href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="after:absolute after:inset-0"
               >
-                {paper.title}
+                {item.title}
               </a>
             </h3>
-            <p class="mb-4 text-[15px] leading-6 text-muted">{paper.description}</p>
+            <p class="mb-4 text-[15px] leading-6 text-muted">{item.description}</p>
             <div class="mt-auto flex flex-wrap items-center gap-4 font-mono text-xs text-dim">
               <span class="inline-flex items-center gap-1 transition-colors duration-150 group-hover:text-fg">
-                OpenReview
+                {item.linkLabel ?? new URL(item.href).hostname}
                 <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M7 17L17 7"></path>
                   <path d="M7 7h10v10"></path>
                 </svg>
               </span>
-              {paper.codeHref && (
+              {item.codeHref && (
                 <a
-                  href={paper.codeHref}
+                  href={item.codeHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="relative z-10 inline-flex items-center gap-1 transition-colors duration-150 hover:text-fg"

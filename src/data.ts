@@ -16,20 +16,34 @@ export const projects = [
     description: "A data visualization dashboard comparing university statistics over time",
   },
   {
-    href: "https://dunebroom.com",
-    title: "DuneBroom",
-    description:
-      "An autonomous beach-cleaning robot using edge AI and computer vision to detect litter",
+    href: "https://buddybridge.us",
+    title: "BuddyBridge",
+    description: "A free service connecting seniors with local teen volunteers for everyday help",
   },
 ];
 
-export const research = [
+export interface ResearchItem {
+  href: string;
+  linkLabel?: string;
+  codeHref?: string;
+  title: string;
+  description: string;
+}
+
+export const research: ResearchItem[] = [
   {
     href: "https://openreview.net/forum?id=YOsKI1mVib",
+    linkLabel: "OpenReview",
     codeHref: "https://github.com/groverneev/eval-awareness-probes",
     title: "Evaluation Awareness Probes",
     description:
       "A NeurIPS 2026 workshop paper testing whether activation probes detect evaluation awareness or just prompt content",
+  },
+  {
+    href: "https://dunebroom.com",
+    title: "DuneBroom",
+    description:
+      "An autonomous beach-cleaning robot using edge AI and computer vision to detect litter",
   },
 ];
 
