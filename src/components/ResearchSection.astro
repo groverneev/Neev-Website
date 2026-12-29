@@ -1,0 +1,65 @@
+---
+import { research } from "../data";
+---
+
+<section id="research" class="scroll-mt-20 px-8">
+  <div class="mx-auto max-w-[800px]">
+    <p class="section-label mb-3">Research</p>
+
+    <div class="flex flex-col gap-4">
+      {
+        research.map((paper) => (
+          <article class="card group relative flex flex-col p-5">
+            <p class="mb-2 font-mono text-xs text-accent">{paper.venue}</p>
+            <h3 class="mb-1.5 text-lg leading-snug font-medium">
+              <a
+                href={paper.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="after:absolute after:inset-0"
+              >
+                {paper.title}
+              </a>
+            </h3>
+            <p class="mb-3 text-sm text-muted">
+              {paper.authors.map((author, i) => (
+                <>
+                  {i > 0 && ", "}
+                  {author === "Neev Grover" ? (
+                    <span class="font-medium text-fg">{author}</span>
+                  ) : (
+                    author
+                  )}
+                </>
+              ))}
+            </p>
+            <p class="mb-4 text-[15px] leading-6 text-muted">{paper.description}</p>
+            <div class="mt-auto flex flex-wrap items-center gap-4 font-mono text-xs text-dim">
+              <span class="inline-flex items-center gap-1 transition-colors duration-150 group-hover:text-fg">
+                OpenReview
+                <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17L17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </span>
+              {paper.codeHref && (
+                <a
+                  href={paper.codeHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="relative z-10 inline-flex items-center gap-1 transition-colors duration-150 hover:text-fg"
+                >
+                  Code
+                  <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

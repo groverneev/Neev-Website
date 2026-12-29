@@ -9,6 +9,25 @@ export const social = [
   },
 ];
 
+export const research = [
+  {
+    href: "https://openreview.net/forum?id=YOsKI1mVib",
+    codeHref: "https://github.com/groverneev/eval-awareness-probes",
+    title:
+      "Can We Trust Evaluation-Awareness Probes? Stress-Testing Activation-Based Diagnostics with Paired Conversations",
+    authors: [
+      "Neev Grover",
+      "Apurva Reddy",
+      "Arya Kumar",
+      "Thomas Jiralerspong",
+      "Maheep Chaudhary",
+    ],
+    venue: "NeurIPS 2026 Workshops · Trustworthy AI for Good & Who Verifies the Agents?",
+    description:
+      "Audits whether activation probes detect true evaluation awareness or prompt content using paired multi-turn conversations, text baselines, and causal steering.",
+  },
+];
+
 export const projects = [
   {
     href: "https://collegestatistics.org",
@@ -24,6 +43,7 @@ export const projects = [
 ];
 
 export const navLinks = [
+  { href: "/#research", label: "Research", external: false },
   { href: "https://techunpacked.substack.com", label: "Blog", external: true },
   { href: "/#projects", label: "Projects", external: false },
   { href: "/#contact", label: "Contact", external: false },
